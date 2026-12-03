@@ -14,9 +14,14 @@ const line =
   "Sorry I'm late — my GPS took me to the job I quit in 2019, and I stayed for the nostalgia.";
 
 // Gate: entry.txt must be UTF-8 text of 1 to 140 characters, not only
-// whitespace - an entry outside the gate is never judged.
+// whitespace - an entry outside the gate is never judged. The line must
+// also be a single sentence with no stray line breaks inside it.
 assert.ok(line.length >= 1 && line.length <= 140, `entry.txt gate is 1-140 characters; this excuse is ${line.length} characters`);
 assert.ok(line.trim().length > 0, "entry.txt gate requires non-whitespace text");
+assert.ok(!line.includes("\n"), "entry.txt must be a single line");
+assert.equal(line.trim(), line, "the line must not carry leading or trailing whitespace");
+const words = line.trim().split(/\s+/).length;
+assert.ok(words >= 5 && words <= 40, `a one-line excuse should read as one sentence; this one is ${words} words`);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const outPath = join(outDir, "entry.txt");
